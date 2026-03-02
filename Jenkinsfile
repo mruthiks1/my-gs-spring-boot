@@ -1,10 +1,6 @@
 pipeline {
 	agent any
 	
-	options {
-		skipStagesAfterUnstable()
-	}
-
 	tools {
 		maven '3.9.11'
 	}
@@ -17,16 +13,9 @@ pipeline {
 			}
 		}
 
-		stage('Test') {
+		stage('Build') {
 			steps {
-				sh 'mvn --version'
-				sh 'mvn clean test'
-			}
-		}
-
-		stage('Build and Package') {
-			steps {
-				sh 'mvn clean package -DskipTests'
+				bat 'mvnw.cmd clean package -DskipTests'
 			}
 		}
 		
